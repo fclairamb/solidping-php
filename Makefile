@@ -38,11 +38,12 @@ fix:
 stan:
 	$(PHP) vendor/bin/phpstan analyse --memory-limit=1G
 
-# Needs `make test-server` first (a SolidPing in test mode on port $(TEST_PORT)).
+# Needs `make test-server` first (a SolidPing in test mode on port $(TEST_PORT)). SOLIDPING_TOKEN is left
+# unset on purpose: tests/bootstrap.php then logs in and creates a pat_ token (the seeded `test` is not a valid bearer).
 test:
-	SOLIDPING_URL=http://$(TEST_HOST):$(TEST_PORT) SOLIDPING_ORG=test SOLIDPING_TOKEN=test $(PHP) vendor/bin/phpunit
+	SOLIDPING_URL=http://$(TEST_HOST):$(TEST_PORT) SOLIDPING_ORG=test $(PHP) vendor/bin/phpunit
 
-# SolidPing in test mode: in-memory SQLite, org "test", personal access token "test".
+# SolidPing in test mode: in-memory SQLite, org "test", seeded user test@test.com / test.
 test-server:
 	-docker rm -f $(TEST_CONTAINER) >/dev/null 2>&1
 	docker run -d --name $(TEST_CONTAINER) -e SP_RUN_MODE=test -p $(TEST_PORT):4000 $(SOLIDPING_IMAGE)

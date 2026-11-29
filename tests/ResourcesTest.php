@@ -130,44 +130,56 @@ final class ResourcesTest extends ServerTestCase
 
     public function testIncidentsListCrossesPagesAndStopsOnTheLastOne(): void
     {
-        $all = [];
-        foreach ($this->sp->incidents->list(['size' => 100]) as $incident) {
-            $all[] = $incident->uid;
-        }
-        if (\count($all) < 3) {
-            self::markTestSkipped('the test server has fewer than 3 incidents: cannot cross two pages');
-        }
+        $checks = $this->failingChecks(3);
 
-        $paged = [];
-        foreach ($this->sp->incidents->list(['size' => 2]) as $incident) {
-            self::assertInstanceOf(IncidentDetail::class, $incident);
-            $paged[] = $incident->uid;
-        }
+        try {
+            $all = [];
+            foreach ($this->sp->incidents->list(['size' => 100]) as $incident) {
+                $all[] = $incident->uid;
+            }
+            if (\count($all) < 3) {
+                self::markTestSkipped('the failing checks produced fewer than 3 incidents in time: cannot cross two pages');
+            }
 
-        self::assertSame($all, $paged);
-        self::assertSame($paged, array_values(array_unique($paged)), 'no incident is returned twice');
+            $paged = [];
+            foreach ($this->sp->incidents->list(['size' => 2]) as $incident) {
+                self::assertInstanceOf(IncidentDetail::class, $incident);
+                $paged[] = $incident->uid;
+            }
+
+            self::assertSame($all, $paged);
+            self::assertSame($paged, array_values(array_unique($paged)), 'no incident is returned twice');
+        } finally {
+            $this->deleteChecks($checks);
+        }
     }
 
     public function testIncidentActions(): void
     {
-        $uid = null;
-        foreach ($this->sp->incidents->list(['state' => 'active']) as $incident) {
-            $uid = (string) $incident->uid;
-            break;
+        $checks = $this->failingChecks(1);
+
+        try {
+            $uid = null;
+            foreach ($this->sp->incidents->list(['state' => 'active']) as $incident) {
+                $uid = (string) $incident->uid;
+                break;
+            }
+            if ($uid === null) {
+                self::markTestSkipped('the failing check produced no active incident in time');
+            }
+
+            $acked = $this->sp->incidents->acknowledge($uid, ['note' => 'sdk']);
+            self::assertNotNull($acked->acknowledgedAt);
+            self::assertNull($this->sp->incidents->unacknowledge($uid)->acknowledgedAt);
+
+            $this->sp->incidents->snooze($uid, ['duration' => '1h']);
+            $this->sp->incidents->unsnooze($uid);
+
+            self::assertSame($uid, $this->sp->incidents->get($uid)->uid);
+            self::assertSame('resolved', $this->sp->incidents->resolve($uid, ['note' => 'sdk'])->state);
+        } finally {
+            $this->deleteChecks($checks);
         }
-        if ($uid === null) {
-            self::markTestSkipped('no active incident on the test server (the seeded one was already resolved)');
-        }
-
-        $acked = $this->sp->incidents->acknowledge($uid, ['note' => 'sdk']);
-        self::assertNotNull($acked->acknowledgedAt);
-        self::assertNull($this->sp->incidents->unacknowledge($uid)->acknowledgedAt);
-
-        $this->sp->incidents->snooze($uid, ['duration' => '1h']);
-        $this->sp->incidents->unsnooze($uid);
-
-        self::assertSame($uid, $this->sp->incidents->get($uid)->uid);
-        self::assertSame('resolved', $this->sp->incidents->resolve($uid, ['note' => 'sdk'])->state);
     }
 
     public function testResultsAreTypedModels(): void
