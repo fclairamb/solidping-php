@@ -54,10 +54,8 @@ jobs:
           SP_RUN_MODE: test
         ports:
           - 4000:4000
-        # The image's HEALTHCHECK runs `solidping healthcheck`, and the runner waits for a healthy
-        # service before the first step. During its start period Docker probes every 5s by default;
-        # 1s cuts the wait to about the server's boot time.
-        options: --health-start-interval 1s
+        # The image's HEALTHCHECK (`solidping healthcheck`) makes the runner wait for a healthy
+        # service before the first step.
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
