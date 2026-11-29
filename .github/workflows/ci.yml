@@ -55,8 +55,9 @@ jobs:
         ports:
           - 4000:4000
         # The image's HEALTHCHECK runs `solidping healthcheck`, and the runner waits for a healthy
-        # service before the first step. Its 30s interval is for production; poll faster here.
-        options: --health-interval 2s
+        # service before the first step. During its start period Docker probes every 5s by default;
+        # 1s cuts the wait to about the server's boot time.
+        options: --health-start-interval 1s
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
