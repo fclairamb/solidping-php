@@ -1,0 +1,45 @@
+# release-please keeps a `chore(release): vX.Y.Z` pull request up to date with
+# the changelog of what was merged since the last release. Merging that PR
+# tags the version and creates the GitHub release. Packagist
+# (solidping/solidping) reads the tags of this repository through its GitHub
+# hook: there is nothing to publish, and composer.json carries no version.
+#
+# Secrets:
+#   CI_PAT   token release-please acts with, so that the release PR gets a CI
+#            run and its merge triggers this workflow again. Without it the
+#            workflow falls back to GITHUB_TOKEN.
+name: Release Please
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Ensure release-please labels exist
+        env:
+          GH_TOKEN: ${{ secrets.CI_PAT || github.token }}
+        run: |
+          gh label create "autorelease: pending" --color ededed --force --repo ${{ github.repository }}
+          gh label create "autorelease: tagged"  --color ededed --force --repo ${{ github.repository }}
+
+      - id: release
+        uses: googleapis/release-please-action@v4
+        with:
+          token: ${{ secrets.CI_PAT || github.token }}
