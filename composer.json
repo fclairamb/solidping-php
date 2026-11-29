@@ -1,10 +1,14 @@
 {
     "name": "solidping/solidping",
-    "description": "Official PHP SDK for SolidPing: manage checks, incidents and status pages.",
+    "description": "Official PHP SDK for SolidPing: manage checks, incidents and status pages from PHP",
     "type": "library",
     "license": "MIT",
+    "keywords": ["solidping", "sdk", "uptime-monitoring", "monitoring"],
     "homepage": "https://www.solidping.io",
-    "keywords": ["solidping", "monitoring", "uptime", "sdk"],
+    "support": {
+        "issues": "https://github.com/fclairamb/solidping-php/issues",
+        "source": "https://github.com/fclairamb/solidping-php"
+    },
     "require": {
         "php": ">=8.4",
         "ext-curl": "*",
@@ -26,6 +30,7 @@
             "SolidPing\\Tests\\": "tests/"
         }
     },
+    "minimum-stability": "stable",
     "config": {
         "sort-packages": true
     },
