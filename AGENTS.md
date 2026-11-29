@@ -19,3 +19,32 @@ generation pipeline, Makefile and CI layout where the language allows it.
   not a mock. The README quickstart runs unchanged in CI.
 - Own semver, own changelog, release-please (`release-type: simple`). `composer.json` has no
   `version` field: Packagist reads the tags. PR titles are conventional commits.
+
+## Layout
+
+- `src/Generated/` is generated from `openapi.yaml` by `tools/generate.php` (models, the operation
+  table `Operations.php`, the PHPDoc shapes `Shapes.php`). Never edit it by hand: change the
+  generator, then `make generate`. A regeneration without API change is an empty diff, and CI
+  checks it.
+- `src/` is the hand-written layer: `Client.php` (config, retries, errors, `request()`),
+  `Resource/` (one class per resource, thin: they call an operation of the table and hydrate its
+  model), `Pagination/Paginator.php`, `Exception/`, `Http/` (curl behind an internal `Transport`
+  interface, so the retry tests can use a fake) and the `Model.php` base.
+- `tests/`: PHPUnit. The server tests need a SolidPing in test mode; `RetryTest`, `PaginationTest`,
+  `LoggingTest`, `UserAgentTest`, `ModelTest` and `ClientTest` use a fake transport.
+
+## Commands
+
+- `make generate`: download `openapi.yaml` at `SOLIDPING_VERSION` and regenerate.
+- `make test-server` then `make test`: start the server image of `SOLIDPING_VERSION` in test mode
+  (port 4000, `TEST_PORT=...` to change it) and run PHPUnit against it. `make test-server-stop`.
+- `make lint`, `make stan`, `make check` (lint, PHPStan at level max, tests).
+- There is no PHP or Composer to install: when `php` is not on `PATH`, the Makefile runs them
+  through Docker (`php:8.4-cli`, `composer:2`), reaching the test server at `host.docker.internal`.
+
+## Test server
+
+Test mode seeds the org `test` and the user `test@test.com` / `test`. The seeded personal access
+token has the value `test`, which the API rejects as a bearer (a PAT is `pat_...`): the tests
+bootstrap (`tests/bootstrap.php`) logs in and creates a PAT when `SOLIDPING_TOKEN` is not set.
+Test mode seeds data (a status page, incidents, checks): tests must not assume empty lists.

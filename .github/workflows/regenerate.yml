@@ -1,0 +1,48 @@
+name: Regenerate
+
+# A Renovate PR that bumps SOLIDPING_VERSION (label `solidping-bump`) gets the generated code
+# regenerated and pushed to its branch. The push is made with CI_PAT so that CI runs again, against
+# the server image of the new version. No generated change: nothing is committed and the PR is only
+# the version bump.
+
+on:
+  pull_request:
+    types: [labeled, synchronize, reopened]
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    name: Regenerate from SolidPing
+    # Same-repository branches only, never a fork: the job pushes with a secret.
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'solidping-bump')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          token: ${{ secrets.CI_PAT }}
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: curl, json
+          tools: composer:v2
+      - run: composer install --no-interaction --prefer-dist
+      - run: make generate
+      - name: Commit the regenerated code
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- src/Generated && [ -z "$(git ls-files --others --exclude-standard src/Generated)" ]; then
+            echo "No generated change: the PR is only the version bump."
+            exit 0
+          fi
+          version="$(sed -n 's/^SOLIDPING_VERSION *= *//p' Makefile)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/Generated
+          git commit -m "chore: regenerate from SolidPing ${version}"
+          git push
