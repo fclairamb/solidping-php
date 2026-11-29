@@ -54,6 +54,10 @@ jobs:
           SP_RUN_MODE: test
         ports:
           - 4000:4000
+        # The image's HEALTHCHECK runs `solidping healthcheck`, and the runner waits for a healthy
+        # service before the first step. During its start period Docker probes every 5s by default;
+        # 1s cuts the wait to about the server's boot time.
+        options: --health-start-interval 1s
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
@@ -62,14 +66,6 @@ jobs:
           extensions: curl, json
           tools: composer:v2
       - run: composer install --no-interaction --prefer-dist
-      - name: Wait for SolidPing
-        run: |
-          for _ in $(seq 1 60); do
-            curl -fsS http://localhost:4000/api/mgmt/health >/dev/null && exit 0
-            sleep 1
-          done
-          echo "SolidPing did not start" >&2
-          exit 1
       # The test server seeds the org "test" and the user test@test.com; the tests bootstrap
       # (tests/bootstrap.php) creates a personal access token for it, as the API accepts no other.
       - name: PHPUnit
