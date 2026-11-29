@@ -60,7 +60,10 @@
   "packages": {
     ".": {
       "package-name": "solidping/solidping",
-      "initial-version": "0.1.0"
+      "initial-version": "0.1.0",
+      "extra-files": [
+        "src/Client.php"
+      ]
     }
   },
   "bump-minor-pre-major": true

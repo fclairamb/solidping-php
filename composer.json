@@ -1,0 +1,37 @@
+{
+    "name": "solidping/solidping",
+    "description": "Official PHP SDK for SolidPing: manage checks, incidents and status pages.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://www.solidping.io",
+    "keywords": ["solidping", "monitoring", "uptime", "sdk"],
+    "require": {
+        "php": ">=8.4",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "phpstan/phpstan": "^2.0",
+        "phpunit/phpunit": "^11.5 || ^12.0",
+        "symfony/yaml": "^7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "SolidPing\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SolidPing\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "lint": "php-cs-fixer fix --dry-run --diff",
+        "stan": "phpstan analyse --memory-limit=1G"
+    }
+}
