@@ -3,8 +3,7 @@
 Official PHP SDK for [SolidPing](https://www.solidping.io): manage checks, incidents and status
 pages from PHP without writing HTTP calls.
 
-Work in progress, not published yet. The target is described in
-[fclairamb/solidping#1117](https://github.com/fclairamb/solidping/issues/1117).
+[![Packagist](https://img.shields.io/packagist/v/solidping/solidping)](https://packagist.org/packages/solidping/solidping)
 
 ## Install
 
