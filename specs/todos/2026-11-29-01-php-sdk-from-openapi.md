@@ -222,7 +222,12 @@ PHPUnit, against the test-mode server unless stated.
   `status`, `labels`, `with`, `internal`, `sort`). If checks are not paginated, the iterator must
   still work on a single unpaginated `data` page.
 
-## Open questions
+## Resolved open questions
+
+1. Use the small in-repo generator `tools/generate.php` with `symfony/yaml` as a dev-only dependency and plain string templates. (autopilot: recommended answer)
+2. `list` returns a `\Generator<int, Model>`. (autopilot: recommended answer)
+
+## Original open questions (resolved above)
 
 1. **Which generator?** Recommended: a small in-repo generator, `tools/generate.php`, using
    `symfony/yaml` (dev only) and plain string templates, emitting the models, the operation table
