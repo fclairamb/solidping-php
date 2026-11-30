@@ -1,6 +1,6 @@
 <?php
 
-// Generated from openapi.yaml (SolidPing v0.59.0). Do not edit by hand: run "make generate".
+// Generated from openapi.yaml (SolidPing v0.60.0). Do not edit by hand: run "make generate".
 
 declare(strict_types=1);
 
@@ -19,6 +19,11 @@ final class StatusPageSettings extends Model
      */
     public ?AvailabilitySettings $availability = null;
 
+    /**
+     * @var ThemeSettings|null
+     */
+    public ?ThemeSettings $theme = null;
+
     public static function fromArray(array $data): static
     {
         $m = new self();
@@ -28,6 +33,12 @@ final class StatusPageSettings extends Model
         if (\is_array($v)) {
             $m->availability = AvailabilitySettings::fromArray($v);
             unset($extra['availability']);
+        }
+
+        $v = $data['theme'] ?? null;
+        if (\is_array($v)) {
+            $m->theme = ThemeSettings::fromArray($v);
+            unset($extra['theme']);
         }
 
         $m->unknownFields = $extra;
@@ -41,6 +52,9 @@ final class StatusPageSettings extends Model
 
         if ($this->availability !== null) {
             $out['availability'] = $this->availability->toArray();
+        }
+        if ($this->theme !== null) {
+            $out['theme'] = $this->theme->toArray();
         }
 
         return array_merge($out, $this->unknownFields);

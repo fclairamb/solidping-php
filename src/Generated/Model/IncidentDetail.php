@@ -1,6 +1,6 @@
 <?php
 
-// Generated from openapi.yaml (SolidPing v0.59.0). Do not edit by hand: run "make generate".
+// Generated from openapi.yaml (SolidPing v0.60.0). Do not edit by hand: run "make generate".
 
 declare(strict_types=1);
 
@@ -16,6 +16,11 @@ final class IncidentDetail extends Model
     public const string KIND_CHECK = 'check';
     public const string KIND_DEGRADED = 'degraded';
     public const string KIND_SLO_BURN = 'slo_burn';
+    public const string SEVERITY_CRITICAL = 'critical';
+    public const string SEVERITY_MAJOR = 'major';
+    public const string SEVERITY_MINOR = 'minor';
+    public const string SOURCE_CHECK = 'check';
+    public const string SOURCE_DECLARED = 'declared';
     public const string STATE_ACTIVE = 'active';
     public const string STATE_RESOLVED = 'resolved';
 
@@ -75,6 +80,8 @@ final class IncidentDetail extends Model
     public ?string $checkSlug = null;
 
     /**
+     * The incident's check. Absent on a declared incident that names no check (`source: declared`).
+     *
      * @var string|null
      */
     public ?string $checkUid = null;
@@ -138,9 +145,41 @@ final class IncidentDetail extends Model
     public ?int $number = null;
 
     /**
+     * Markdown post-mortem. Returned by the detail endpoint and the post-mortem endpoints only.
+     *
+     * @var string|null
+     */
+    public ?string $postmortem = null;
+
+    /**
+     * @var string|null
+     */
+    public ?string $postmortemUpdatedAt = null;
+
+    /**
+     * @var string|null
+     */
+    public ?string $postmortemUpdatedBy = null;
+
+    /**
      * @var string|null
      */
     public ?string $resolvedAt = null;
+
+    /**
+     * Declared incidents only. Known values: critical, major, minor.
+     *
+     * @var string|null
+     */
+    public ?string $severity = null;
+
+    /**
+     * Who opened the incident: `check` (the check pipeline, auto-resolved on recovery) or `declared`
+     * (a human, from Slack or the API; only a human resolves it). Known values: check, declared.
+     *
+     * @var string|null
+     */
+    public ?string $source = null;
 
     /**
      * @var string|null
@@ -265,10 +304,40 @@ final class IncidentDetail extends Model
             unset($extra['number']);
         }
 
+        $v = $data['postmortem'] ?? null;
+        if (\is_string($v)) {
+            $m->postmortem = $v;
+            unset($extra['postmortem']);
+        }
+
+        $v = $data['postmortemUpdatedAt'] ?? null;
+        if (\is_string($v)) {
+            $m->postmortemUpdatedAt = $v;
+            unset($extra['postmortemUpdatedAt']);
+        }
+
+        $v = $data['postmortemUpdatedBy'] ?? null;
+        if (\is_string($v)) {
+            $m->postmortemUpdatedBy = $v;
+            unset($extra['postmortemUpdatedBy']);
+        }
+
         $v = $data['resolvedAt'] ?? null;
         if (\is_string($v)) {
             $m->resolvedAt = $v;
             unset($extra['resolvedAt']);
+        }
+
+        $v = $data['severity'] ?? null;
+        if (\is_string($v)) {
+            $m->severity = $v;
+            unset($extra['severity']);
+        }
+
+        $v = $data['source'] ?? null;
+        if (\is_string($v)) {
+            $m->source = $v;
+            unset($extra['source']);
         }
 
         $v = $data['startedAt'] ?? null;
@@ -355,8 +424,23 @@ final class IncidentDetail extends Model
         if ($this->number !== null) {
             $out['number'] = $this->number;
         }
+        if ($this->postmortem !== null) {
+            $out['postmortem'] = $this->postmortem;
+        }
+        if ($this->postmortemUpdatedAt !== null) {
+            $out['postmortemUpdatedAt'] = $this->postmortemUpdatedAt;
+        }
+        if ($this->postmortemUpdatedBy !== null) {
+            $out['postmortemUpdatedBy'] = $this->postmortemUpdatedBy;
+        }
         if ($this->resolvedAt !== null) {
             $out['resolvedAt'] = $this->resolvedAt;
+        }
+        if ($this->severity !== null) {
+            $out['severity'] = $this->severity;
+        }
+        if ($this->source !== null) {
+            $out['source'] = $this->source;
         }
         if ($this->startedAt !== null) {
             $out['startedAt'] = $this->startedAt;
