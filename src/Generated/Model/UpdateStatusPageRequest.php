@@ -1,6 +1,6 @@
 <?php
 
-// Generated from openapi.yaml (SolidPing v0.60.0). Do not edit by hand: run "make generate".
+// Generated from openapi.yaml (SolidPing v0.62.0). Do not edit by hand: run "make generate".
 
 declare(strict_types=1);
 
@@ -98,6 +98,22 @@ final class UpdateStatusPageRequest extends Model
      * @var string|null
      */
     public ?string $language = null;
+
+    /**
+     * How many days back the public page lists a published maintenance window that already ended
+     * (default 7). 0 hides the past block. Outside 0-90 is a VALIDATION_ERROR.
+     *
+     * @var int|null
+     */
+    public ?int $maintenancePastDays = null;
+
+    /**
+     * How many days ahead the public page announces a published maintenance window (default 7). 0
+     * hides the upcoming block. Outside 0-90 is a VALIDATION_ERROR.
+     *
+     * @var int|null
+     */
+    public ?int $maintenanceUpcomingDays = null;
 
     /**
      * @var string|null
@@ -232,6 +248,18 @@ final class UpdateStatusPageRequest extends Model
             unset($extra['language']);
         }
 
+        $v = $data['maintenancePastDays'] ?? null;
+        if (\is_int($v)) {
+            $m->maintenancePastDays = $v;
+            unset($extra['maintenancePastDays']);
+        }
+
+        $v = $data['maintenanceUpcomingDays'] ?? null;
+        if (\is_int($v)) {
+            $m->maintenanceUpcomingDays = $v;
+            unset($extra['maintenanceUpcomingDays']);
+        }
+
         $v = $data['name'] ?? null;
         if (\is_string($v)) {
             $m->name = $v;
@@ -324,6 +352,12 @@ final class UpdateStatusPageRequest extends Model
         }
         if ($this->language !== null) {
             $out['language'] = $this->language;
+        }
+        if ($this->maintenancePastDays !== null) {
+            $out['maintenancePastDays'] = $this->maintenancePastDays;
+        }
+        if ($this->maintenanceUpcomingDays !== null) {
+            $out['maintenanceUpcomingDays'] = $this->maintenanceUpcomingDays;
         }
         if ($this->name !== null) {
             $out['name'] = $this->name;

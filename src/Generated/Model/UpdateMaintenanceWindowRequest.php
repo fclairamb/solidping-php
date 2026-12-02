@@ -1,6 +1,6 @@
 <?php
 
-// Generated from openapi.yaml (SolidPing v0.60.0). Do not edit by hand: run "make generate".
+// Generated from openapi.yaml (SolidPing v0.62.0). Do not edit by hand: run "make generate".
 
 declare(strict_types=1);
 
@@ -24,6 +24,11 @@ final class UpdateMaintenanceWindowRequest extends Model
     public ?string $endAt = null;
 
     /**
+     * @var bool|null
+     */
+    public ?bool $notifySubscribers = null;
+
+    /**
      * @var string|null
      */
     public ?string $recurrence = null;
@@ -37,6 +42,13 @@ final class UpdateMaintenanceWindowRequest extends Model
      * @var string|null
      */
     public ?string $startAt = null;
+
+    /**
+     * Replaces the published-on pages when present (an empty list unpublishes); omit to keep them.
+     *
+     * @var list<string>|null
+     */
+    public ?array $statusPageUids = null;
 
     /**
      * @var string|null
@@ -60,6 +72,12 @@ final class UpdateMaintenanceWindowRequest extends Model
             unset($extra['endAt']);
         }
 
+        $v = $data['notifySubscribers'] ?? null;
+        if (\is_bool($v)) {
+            $m->notifySubscribers = $v;
+            unset($extra['notifySubscribers']);
+        }
+
         $v = $data['recurrence'] ?? null;
         if (\is_string($v)) {
             $m->recurrence = $v;
@@ -76,6 +94,13 @@ final class UpdateMaintenanceWindowRequest extends Model
         if (\is_string($v)) {
             $m->startAt = $v;
             unset($extra['startAt']);
+        }
+
+        $v = $data['statusPageUids'] ?? null;
+        if (self::isListOf($v, 'is_string')) {
+            /** @var list<string> $v */
+            $m->statusPageUids = $v;
+            unset($extra['statusPageUids']);
         }
 
         $v = $data['title'] ?? null;
@@ -99,6 +124,9 @@ final class UpdateMaintenanceWindowRequest extends Model
         if ($this->endAt !== null) {
             $out['endAt'] = $this->endAt;
         }
+        if ($this->notifySubscribers !== null) {
+            $out['notifySubscribers'] = $this->notifySubscribers;
+        }
         if ($this->recurrence !== null) {
             $out['recurrence'] = $this->recurrence;
         }
@@ -107,6 +135,9 @@ final class UpdateMaintenanceWindowRequest extends Model
         }
         if ($this->startAt !== null) {
             $out['startAt'] = $this->startAt;
+        }
+        if ($this->statusPageUids !== null) {
+            $out['statusPageUids'] = $this->statusPageUids;
         }
         if ($this->title !== null) {
             $out['title'] = $this->title;

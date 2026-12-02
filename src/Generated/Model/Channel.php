@@ -1,6 +1,6 @@
 <?php
 
-// Generated from openapi.yaml (SolidPing v0.60.0). Do not edit by hand: run "make generate".
+// Generated from openapi.yaml (SolidPing v0.62.0). Do not edit by hand: run "make generate".
 
 declare(strict_types=1);
 
@@ -27,6 +27,14 @@ final class Channel extends Model
      * @var bool|null
      */
     public ?bool $isDefault = null;
+
+    /**
+     * Latest failed notification delivery through this channel, not followed by a later success.
+     * Omitted when the last delivery succeeded or none happened.
+     *
+     * @var array<mixed>|null
+     */
+    public ?array $lastDeliveryError = null;
 
     /**
      * Name of the `sp apply` manifest that owns this channel.
@@ -101,6 +109,12 @@ final class Channel extends Model
             unset($extra['isDefault']);
         }
 
+        $v = $data['lastDeliveryError'] ?? null;
+        if (\is_array($v)) {
+            $m->lastDeliveryError = $v;
+            unset($extra['lastDeliveryError']);
+        }
+
         $v = $data['managedBy'] ?? null;
         if (\is_string($v)) {
             $m->managedBy = $v;
@@ -167,6 +181,9 @@ final class Channel extends Model
         }
         if ($this->isDefault !== null) {
             $out['isDefault'] = $this->isDefault;
+        }
+        if ($this->lastDeliveryError !== null) {
+            $out['lastDeliveryError'] = $this->lastDeliveryError;
         }
         if ($this->managedBy !== null) {
             $out['managedBy'] = $this->managedBy;

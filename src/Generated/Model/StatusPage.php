@@ -1,6 +1,6 @@
 <?php
 
-// Generated from openapi.yaml (SolidPing v0.60.0). Do not edit by hand: run "make generate".
+// Generated from openapi.yaml (SolidPing v0.62.0). Do not edit by hand: run "make generate".
 
 declare(strict_types=1);
 
@@ -232,6 +232,31 @@ final class StatusPage extends Model
     public ?string $logoUrl = null;
 
     /**
+     * The page's maintenance blocks, built from the windows published on this page (an operator picks
+     * the pages on the window; nothing is guessed from its checks). Public view paths only; absent on
+     * the admin payloads.
+     *
+     * @var array<mixed>|null
+     */
+    public ?array $maintenance = null;
+
+    /**
+     * How many days back the public page lists a published maintenance window that already ended
+     * (default 7). 0 hides the past block. Outside 0-90 is a VALIDATION_ERROR.
+     *
+     * @var int|null
+     */
+    public ?int $maintenancePastDays = null;
+
+    /**
+     * How many days ahead the public page announces a published maintenance window (default 7). 0
+     * hides the upcoming block. Outside 0-90 is a VALIDATION_ERROR.
+     *
+     * @var int|null
+     */
+    public ?int $maintenanceUpcomingDays = null;
+
+    /**
      * @var string|null
      */
     public ?string $name = null;
@@ -328,9 +353,8 @@ final class StatusPage extends Model
     public ?string $uid = null;
 
     /**
-     * Maintenance windows that are in progress or start within the next 7 days and target a resource
-     * this page shows, in start order, capped at 10. Recurring windows contribute their next
-     * occurrences. Public view paths only, like activeIncidents; absent when there are none.
+     * Deprecated: ongoing + upcoming occurrences of `maintenance`, kept for one minor version so a
+     * cached old status page bundle keeps working. Absent when there are none.
      *
      * @var list<PublicMaintenance>|null
      */
@@ -509,6 +533,24 @@ final class StatusPage extends Model
         if (\is_string($v)) {
             $m->logoUrl = $v;
             unset($extra['logoUrl']);
+        }
+
+        $v = $data['maintenance'] ?? null;
+        if (\is_array($v)) {
+            $m->maintenance = $v;
+            unset($extra['maintenance']);
+        }
+
+        $v = $data['maintenancePastDays'] ?? null;
+        if (\is_int($v)) {
+            $m->maintenancePastDays = $v;
+            unset($extra['maintenancePastDays']);
+        }
+
+        $v = $data['maintenanceUpcomingDays'] ?? null;
+        if (\is_int($v)) {
+            $m->maintenanceUpcomingDays = $v;
+            unset($extra['maintenanceUpcomingDays']);
         }
 
         $v = $data['name'] ?? null;
@@ -699,6 +741,15 @@ final class StatusPage extends Model
         }
         if ($this->logoUrl !== null) {
             $out['logoUrl'] = $this->logoUrl;
+        }
+        if ($this->maintenance !== null) {
+            $out['maintenance'] = $this->maintenance;
+        }
+        if ($this->maintenancePastDays !== null) {
+            $out['maintenancePastDays'] = $this->maintenancePastDays;
+        }
+        if ($this->maintenanceUpcomingDays !== null) {
+            $out['maintenanceUpcomingDays'] = $this->maintenanceUpcomingDays;
         }
         if ($this->name !== null) {
             $out['name'] = $this->name;
