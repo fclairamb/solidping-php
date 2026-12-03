@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/fclairamb/solidping-php/compare/v0.1.0...v0.2.0) (2026-12-03)
+
+
+### Features
+
+* **api:** SDK regenerated from SolidPing v0.62.0's API (through v0.60.0) ([#11](https://github.com/fclairamb/solidping-php/issues/11), [#13](https://github.com/fclairamb/solidping-php/issues/13)) ([93b610d](https://github.com/fclairamb/solidping-php/commit/93b610df2a973ec8deba44016d799937c08ab747), [64854c0](https://github.com/fclairamb/solidping-php/commit/64854c02754b100d76e6b2a0d84bbdb99738e4e4))
+
 ## 0.1.0 (2026-11-29)
 
 
