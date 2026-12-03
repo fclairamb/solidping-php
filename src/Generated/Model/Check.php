@@ -1,6 +1,6 @@
 <?php
 
-// Generated from openapi.yaml (SolidPing v0.60.0). Do not edit by hand: run "make generate".
+// Generated from openapi.yaml (SolidPing v0.62.0). Do not edit by hand: run "make generate".
 
 declare(strict_types=1);
 
@@ -66,6 +66,7 @@ final class Check extends Model
     public const string TYPE_SLEEP = 'sleep';
     public const string TYPE_SMTP = 'smtp';
     public const string TYPE_SNMP = 'snmp';
+    public const string TYPE_SOCKS5 = 'socks5';
     public const string TYPE_SSH = 'ssh';
     public const string TYPE_SSL = 'ssl';
     public const string TYPE_SYSTEMD = 'systemd';
@@ -430,7 +431,7 @@ final class Check extends Model
      * client must accept an unlisted `x-` value. Known values: http, tcp, icmp, dns, heartbeat, email,
      * domain, ssl, smtp, udp, ssh, pop3, imap, websocket, postgresql, ftp, sftp, js, mysql, redis,
      * mongodb, mssql, oracle, clickhouse, grpc, kafka, mqtt, a2s, minecraft, rabbitmq, snmp, docker,
-     * systemd, host, browser, freebox_line, dnsbl, sip, kubernetes, ntp, rdp, vnc, prometheus,
+     * systemd, host, browser, freebox_line, dnsbl, sip, kubernetes, ntp, rdp, vnc, socks5, prometheus,
      * private-location, crawl, health, vendor-status, sleep.
      *
      * @var string|null

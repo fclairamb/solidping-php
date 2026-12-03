@@ -1,6 +1,6 @@
 <?php
 
-// Generated from openapi.yaml (SolidPing v0.60.0). Do not edit by hand: run "make generate".
+// Generated from openapi.yaml (SolidPing v0.62.0). Do not edit by hand: run "make generate".
 
 declare(strict_types=1);
 
@@ -22,7 +22,7 @@ final class PublicMaintenance extends Model
 
     /**
      * Public names of the page's own resources the window targets. A resource the page does not show
-     * never appears.
+     * never appears; may be empty (a window can be published on a page that shows none of its checks).
      *
      * @var list<string>|null
      */

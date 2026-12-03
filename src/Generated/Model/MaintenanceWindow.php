@@ -1,6 +1,6 @@
 <?php
 
-// Generated from openapi.yaml (SolidPing v0.60.0). Do not edit by hand: run "make generate".
+// Generated from openapi.yaml (SolidPing v0.62.0). Do not edit by hand: run "make generate".
 
 declare(strict_types=1);
 
@@ -46,6 +46,14 @@ final class MaintenanceWindow extends Model
     public ?array $nextOccurrences = null;
 
     /**
+     * Mail the subscribers of the selected pages once, when the window is published (not at start or
+     * end).
+     *
+     * @var bool|null
+     */
+    public ?bool $notifySubscribers = null;
+
+    /**
      * One of: none, daily, weekly, monthly
      *
      * @var string|null
@@ -75,6 +83,21 @@ final class MaintenanceWindow extends Model
      * @var string|null
      */
     public ?string $status = null;
+
+    /**
+     * Status pages the window is published on (title, description and schedule become public there).
+     * Empty means internal.
+     *
+     * @var list<string>|null
+     */
+    public ?array $statusPageUids = null;
+
+    /**
+     * When the one-shot notification was sent; absent until then.
+     *
+     * @var string|null
+     */
+    public ?string $subscribersNotifiedAt = null;
 
     /**
      * @var string|null
@@ -133,6 +156,12 @@ final class MaintenanceWindow extends Model
             unset($extra['nextOccurrences']);
         }
 
+        $v = $data['notifySubscribers'] ?? null;
+        if (\is_bool($v)) {
+            $m->notifySubscribers = $v;
+            unset($extra['notifySubscribers']);
+        }
+
         $v = $data['recurrence'] ?? null;
         if (\is_string($v)) {
             $m->recurrence = $v;
@@ -161,6 +190,19 @@ final class MaintenanceWindow extends Model
         if (\is_string($v)) {
             $m->status = $v;
             unset($extra['status']);
+        }
+
+        $v = $data['statusPageUids'] ?? null;
+        if (self::isListOf($v, 'is_string')) {
+            /** @var list<string> $v */
+            $m->statusPageUids = $v;
+            unset($extra['statusPageUids']);
+        }
+
+        $v = $data['subscribersNotifiedAt'] ?? null;
+        if (\is_string($v)) {
+            $m->subscribersNotifiedAt = $v;
+            unset($extra['subscribersNotifiedAt']);
         }
 
         $v = $data['title'] ?? null;
@@ -208,6 +250,9 @@ final class MaintenanceWindow extends Model
         if ($this->nextOccurrences !== null) {
             $out['nextOccurrences'] = array_map(static fn(MaintenanceWindowOccurrence $x): array => $x->toArray(), $this->nextOccurrences);
         }
+        if ($this->notifySubscribers !== null) {
+            $out['notifySubscribers'] = $this->notifySubscribers;
+        }
         if ($this->recurrence !== null) {
             $out['recurrence'] = $this->recurrence;
         }
@@ -222,6 +267,12 @@ final class MaintenanceWindow extends Model
         }
         if ($this->status !== null) {
             $out['status'] = $this->status;
+        }
+        if ($this->statusPageUids !== null) {
+            $out['statusPageUids'] = $this->statusPageUids;
+        }
+        if ($this->subscribersNotifiedAt !== null) {
+            $out['subscribersNotifiedAt'] = $this->subscribersNotifiedAt;
         }
         if ($this->title !== null) {
             $out['title'] = $this->title;
