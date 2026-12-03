@@ -118,7 +118,6 @@ final class SdkGenerator
     public function __construct(
         string $specFile,
         private readonly string $outDir,
-        private readonly string $version,
     ) {
         $this->doc = self::arr(Yaml::parseFile($specFile));
         $this->schemas = self::arr(self::arr($this->doc['components'] ?? null)['schemas'] ?? null);
@@ -608,7 +607,9 @@ final class SdkGenerator
 
     private function header(): string
     {
-        return "<?php\n\n// Generated from openapi.yaml (SolidPing {$this->version}). Do not edit by hand: run \"make generate\".\n\ndeclare(strict_types=1);\n\n";
+        // No SolidPing version here (it is SOLIDPING_VERSION in the Makefile): a SolidPing release that
+        // keeps the API unchanged must leave the generated files unchanged, so that it ships no SDK release.
+        return "<?php\n\n// Generated from openapi.yaml. Do not edit by hand: run \"make generate\".\n\ndeclare(strict_types=1);\n\n";
     }
 
     private static function docblock(string $text, string $indent): string
@@ -695,8 +696,8 @@ final class SdkGenerator
 }
 
 if ($argc < 3) {
-    fwrite(STDERR, "usage: php tools/generate.php openapi.yaml src/Generated [version]\n");
+    fwrite(STDERR, "usage: php tools/generate.php openapi.yaml src/Generated\n");
     exit(2);
 }
 
-(new SdkGenerator($argv[1], rtrim($argv[2], '/'), $argv[3] ?? 'unknown version'))->run();
+(new SdkGenerator($argv[1], rtrim($argv[2], '/')))->run();

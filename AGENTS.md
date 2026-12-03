@@ -19,6 +19,9 @@ generation pipeline, Makefile and CI layout where the language allows it.
   not a mock. The README quickstart runs unchanged in CI.
 - Own semver, own changelog, release-please (`release-type: simple`). `composer.json` has no
   `version` field: Packagist reads the tags. PR titles are conventional commits.
+- A SolidPing bump releases the SDK only when the generated code changes: release-please ignores
+  commits that touch only `Makefile` (`exclude-paths`), and the generated headers carry no SolidPing
+  version. Never put the server version in a generated file.
 
 ## Layout
 

@@ -1,6 +1,6 @@
 <?php
 
-// Generated from openapi.yaml (SolidPing v0.62.1). Do not edit by hand: run "make generate".
+// Generated from openapi.yaml. Do not edit by hand: run "make generate".
 
 declare(strict_types=1);
 

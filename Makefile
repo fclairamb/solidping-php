@@ -25,7 +25,7 @@ install:
 # Downloads the OpenAPI spec of SOLIDPING_VERSION and regenerates src/Generated.
 generate:
 	curl -fsSL -o openapi.yaml https://raw.githubusercontent.com/fclairamb/solidping/$(SOLIDPING_VERSION)/server/internal/app/openapi/openapi.yaml
-	$(PHP) tools/generate.php openapi.yaml src/Generated $(SOLIDPING_VERSION)
+	$(PHP) tools/generate.php openapi.yaml src/Generated
 	$(PHP) vendor/bin/php-cs-fixer fix src/Generated --quiet
 
 lint:
