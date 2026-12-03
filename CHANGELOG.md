@@ -5,7 +5,7 @@
 
 ### Bug Fixes
 
-* release only when a SolidPing bump changes the generated code ([#17](https://github.com/fclairamb/solidping-php/issues/17)) ([8d8c62c](https://github.com/fclairamb/solidping-php/commit/8d8c62c869f5eb3da0a1abc61ff3fff855583961))
+* **release:** a SolidPing bump that leaves the API unchanged no longer cuts a new SDK version: generated files stop recording the server version, so only a real API change releases ([#17](https://github.com/fclairamb/solidping-php/issues/17)) ([8d8c62c](https://github.com/fclairamb/solidping-php/commit/8d8c62c869f5eb3da0a1abc61ff3fff855583961))
 
 ## [0.3.0](https://github.com/fclairamb/solidping-php/compare/v0.2.0...v0.3.0) (2026-12-03)
 
