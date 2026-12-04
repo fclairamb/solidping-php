@@ -13,6 +13,13 @@ use SolidPing\Model;
  */
 final class StatusPageSection extends Model
 {
+    public const string STATUS_DEGRADED = 'degraded';
+    public const string STATUS_DOWN = 'down';
+    public const string STATUS_MAINTENANCE = 'maintenance';
+    public const string STATUS_OPERATIONAL = 'operational';
+    public const string STATUS_PARTIAL = 'partial';
+    public const string STATUS_UNKNOWN = 'unknown';
+
     /**
      * @var string|null
      */
@@ -67,9 +74,28 @@ final class StatusPageSection extends Model
     public ?bool $selectorTruncated = null;
 
     /**
+     * @var StatusPageSectionSettings|null
+     */
+    public ?StatusPageSectionSettings $settings = null;
+
+    /**
      * @var string|null
      */
     public ?string $slug = null;
+
+    /**
+     * The section's own live status, computed by the server from the same inputs as the page's
+     * `overallStatus`. An empty section is `operational`. Public view payloads only. Known values:
+     * operational, degraded, partial, down, maintenance, unknown.
+     *
+     * @var string|null
+     */
+    public ?string $status = null;
+
+    /**
+     * @var StatusCounts|null
+     */
+    public ?StatusCounts $statusCounts = null;
 
     /**
      * @var string|null
@@ -130,10 +156,28 @@ final class StatusPageSection extends Model
             unset($extra['selectorTruncated']);
         }
 
+        $v = $data['settings'] ?? null;
+        if (\is_array($v)) {
+            $m->settings = StatusPageSectionSettings::fromArray($v);
+            unset($extra['settings']);
+        }
+
         $v = $data['slug'] ?? null;
         if (\is_string($v)) {
             $m->slug = $v;
             unset($extra['slug']);
+        }
+
+        $v = $data['status'] ?? null;
+        if (\is_string($v)) {
+            $m->status = $v;
+            unset($extra['status']);
+        }
+
+        $v = $data['statusCounts'] ?? null;
+        if (\is_array($v)) {
+            $m->statusCounts = StatusCounts::fromArray($v);
+            unset($extra['statusCounts']);
         }
 
         $v = $data['uid'] ?? null;
@@ -175,8 +219,17 @@ final class StatusPageSection extends Model
         if ($this->selectorTruncated !== null) {
             $out['selectorTruncated'] = $this->selectorTruncated;
         }
+        if ($this->settings !== null) {
+            $out['settings'] = $this->settings->toArray();
+        }
         if ($this->slug !== null) {
             $out['slug'] = $this->slug;
+        }
+        if ($this->status !== null) {
+            $out['status'] = $this->status;
+        }
+        if ($this->statusCounts !== null) {
+            $out['statusCounts'] = $this->statusCounts->toArray();
         }
         if ($this->uid !== null) {
             $out['uid'] = $this->uid;

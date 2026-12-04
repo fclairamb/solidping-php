@@ -32,6 +32,14 @@ final class PublicIncident extends Model
     public ?array $affectedResources = null;
 
     /**
+     * The affected components and their current impact level, worst first. Empty when the incident
+     * declares none.
+     *
+     * @var list<PublicComponentImpact>|null
+     */
+    public ?array $components = null;
+
+    /**
      * @var string|null
      */
     public ?string $resolvedAt = null;
@@ -91,6 +99,13 @@ final class PublicIncident extends Model
             /** @var list<string> $v */
             $m->affectedResources = $v;
             unset($extra['affectedResources']);
+        }
+
+        $v = $data['components'] ?? null;
+        if (self::isListOf($v, 'is_array')) {
+            /** @var list<array<mixed>> $v */
+            $m->components = array_map(static fn(array $x): PublicComponentImpact => PublicComponentImpact::fromArray($x), $v);
+            unset($extra['components']);
         }
 
         $v = $data['resolvedAt'] ?? null;
@@ -160,6 +175,9 @@ final class PublicIncident extends Model
 
         if ($this->affectedResources !== null) {
             $out['affectedResources'] = $this->affectedResources;
+        }
+        if ($this->components !== null) {
+            $out['components'] = array_map(static fn(PublicComponentImpact $x): array => $x->toArray(), $this->components);
         }
         if ($this->resolvedAt !== null) {
             $out['resolvedAt'] = $this->resolvedAt;

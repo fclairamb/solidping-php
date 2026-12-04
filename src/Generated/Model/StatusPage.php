@@ -30,6 +30,7 @@ final class StatusPage extends Model
     public const string OVERALL_STATUS_DOWN = 'down';
     public const string OVERALL_STATUS_MAINTENANCE = 'maintenance';
     public const string OVERALL_STATUS_OPERATIONAL = 'operational';
+    public const string OVERALL_STATUS_PARTIAL = 'partial';
     public const string OVERALL_STATUS_UNKNOWN = 'unknown';
     public const string VISIBILITY_PASSWORD = 'password';
     public const string VISIBILITY_PRIVATE = 'private';
@@ -292,7 +293,8 @@ final class StatusPage extends Model
      * the public views, the summary endpoint, and the SVG badge always agree. Only populated on the
      * live public view paths (GET /api/v1/status-pages/{org} and GET
      * /api/v1/status-pages/{org}/{slug}) — omitted on the authenticated admin listing, which doesn't
-     * load live resource data. Known values: operational, degraded, down, maintenance, unknown.
+     * load live resource data. Known values: operational, degraded, partial, down, maintenance,
+     * unknown.
      *
      * @var string|null
      */
