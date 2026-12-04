@@ -59,6 +59,13 @@ final class ThemeTokens extends Model
     public ?string $statusOk = null;
 
     /**
+     * Partial outage color (a declared component impact).
+     *
+     * @var string|null
+     */
+    public ?string $statusPartial = null;
+
+    /**
      * @var string|null
      */
     public ?string $statusWarning = null;
@@ -122,6 +129,12 @@ final class ThemeTokens extends Model
             unset($extra['statusOk']);
         }
 
+        $v = $data['statusPartial'] ?? null;
+        if (\is_string($v)) {
+            $m->statusPartial = $v;
+            unset($extra['statusPartial']);
+        }
+
         $v = $data['statusWarning'] ?? null;
         if (\is_string($v)) {
             $m->statusWarning = $v;
@@ -163,6 +176,9 @@ final class ThemeTokens extends Model
         }
         if ($this->statusOk !== null) {
             $out['statusOk'] = $this->statusOk;
+        }
+        if ($this->statusPartial !== null) {
+            $out['statusPartial'] = $this->statusPartial;
         }
         if ($this->statusWarning !== null) {
             $out['statusWarning'] = $this->statusWarning;

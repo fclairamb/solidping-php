@@ -34,6 +34,13 @@ final class StatusCounts extends Model
     public ?int $operational = null;
 
     /**
+     * Resources an open incident declares in partial outage.
+     *
+     * @var int|null
+     */
+    public ?int $partial = null;
+
+    /**
      * @var int|null
      */
     public ?int $unknown = null;
@@ -67,6 +74,12 @@ final class StatusCounts extends Model
             unset($extra['operational']);
         }
 
+        $v = $data['partial'] ?? null;
+        if (\is_int($v)) {
+            $m->partial = $v;
+            unset($extra['partial']);
+        }
+
         $v = $data['unknown'] ?? null;
         if (\is_int($v)) {
             $m->unknown = $v;
@@ -93,6 +106,9 @@ final class StatusCounts extends Model
         }
         if ($this->operational !== null) {
             $out['operational'] = $this->operational;
+        }
+        if ($this->partial !== null) {
+            $out['partial'] = $this->partial;
         }
         if ($this->unknown !== null) {
             $out['unknown'] = $this->unknown;

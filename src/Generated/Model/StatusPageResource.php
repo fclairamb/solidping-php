@@ -50,6 +50,11 @@ final class StatusPageResource extends Model
     public ?string $explanation = null;
 
     /**
+     * @var string|null
+     */
+    public ?string $impact = null;
+
+    /**
      * True when the row was materialized by the section's selector and is owned by it (spec
      * 2026-08-29-11). Deleting it, re-targeting it, writing its `position`, or reordering it away from
      * the arrangement the reconciler maintains all answer `409 CONFLICT` — those edits would be
@@ -115,6 +120,12 @@ final class StatusPageResource extends Model
             unset($extra['explanation']);
         }
 
+        $v = $data['impact'] ?? null;
+        if (\is_string($v)) {
+            $m->impact = $v;
+            unset($extra['impact']);
+        }
+
         $v = $data['managedBySelector'] ?? null;
         if (\is_bool($v)) {
             $m->managedBySelector = $v;
@@ -162,6 +173,9 @@ final class StatusPageResource extends Model
         }
         if ($this->explanation !== null) {
             $out['explanation'] = $this->explanation;
+        }
+        if ($this->impact !== null) {
+            $out['impact'] = $this->impact;
         }
         if ($this->managedBySelector !== null) {
             $out['managedBySelector'] = $this->managedBySelector;

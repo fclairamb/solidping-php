@@ -31,6 +31,11 @@ final class PublicIncidentUpdate extends Model
     public ?string $bodyMarkdown = null;
 
     /**
+     * @var list<ComponentChange>|null
+     */
+    public ?array $componentChanges = null;
+
+    /**
      * Known values: investigating, identified, monitoring, resolved, maintenance, info.
      *
      * @var string|null
@@ -77,6 +82,13 @@ final class PublicIncidentUpdate extends Model
         if (\is_string($v)) {
             $m->bodyMarkdown = $v;
             unset($extra['bodyMarkdown']);
+        }
+
+        $v = $data['componentChanges'] ?? null;
+        if (self::isListOf($v, 'is_array')) {
+            /** @var list<array<mixed>> $v */
+            $m->componentChanges = array_map(static fn(array $x): ComponentChange => ComponentChange::fromArray($x), $v);
+            unset($extra['componentChanges']);
         }
 
         $v = $data['kind'] ?? null;
@@ -130,6 +142,9 @@ final class PublicIncidentUpdate extends Model
         }
         if ($this->bodyMarkdown !== null) {
             $out['bodyMarkdown'] = $this->bodyMarkdown;
+        }
+        if ($this->componentChanges !== null) {
+            $out['componentChanges'] = array_map(static fn(ComponentChange $x): array => $x->toArray(), $this->componentChanges);
         }
         if ($this->kind !== null) {
             $out['kind'] = $this->kind;
