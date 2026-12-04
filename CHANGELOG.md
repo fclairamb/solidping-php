@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/fclairamb/solidping-php/compare/v0.3.1...v0.4.0) (2026-12-04)
+
+
+### Features
+
+* **api:** SDK regenerated from SolidPing v0.64.0's API: public incidents list the components they affect (`components`, `PublicComponentImpact`) and their updates the component status changes (`componentChanges`, `ComponentChange`); status counts and status pages gain a `partial` status; status page resources report their own impact; sections get their own `status`, `statusCounts` and `settings` (`StatusPageSectionSettings`) ([#19](https://github.com/fclairamb/solidping-php/issues/19)) ([ea3ab53](https://github.com/fclairamb/solidping-php/commit/ea3ab53763caee127d0f427837a22455a6a213a0))
+
 ## [0.3.1](https://github.com/fclairamb/solidping-php/compare/v0.3.0...v0.3.1) (2026-12-03)
 
 
