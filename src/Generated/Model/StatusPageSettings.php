@@ -20,6 +20,11 @@ final class StatusPageSettings extends Model
     public ?AvailabilitySettings $availability = null;
 
     /**
+     * @var SubscriptionsSettings|null
+     */
+    public ?SubscriptionsSettings $subscriptions = null;
+
+    /**
      * @var ThemeSettings|null
      */
     public ?ThemeSettings $theme = null;
@@ -33,6 +38,12 @@ final class StatusPageSettings extends Model
         if (\is_array($v)) {
             $m->availability = AvailabilitySettings::fromArray($v);
             unset($extra['availability']);
+        }
+
+        $v = $data['subscriptions'] ?? null;
+        if (\is_array($v)) {
+            $m->subscriptions = SubscriptionsSettings::fromArray($v);
+            unset($extra['subscriptions']);
         }
 
         $v = $data['theme'] ?? null;
@@ -52,6 +63,9 @@ final class StatusPageSettings extends Model
 
         if ($this->availability !== null) {
             $out['availability'] = $this->availability->toArray();
+        }
+        if ($this->subscriptions !== null) {
+            $out['subscriptions'] = $this->subscriptions->toArray();
         }
         if ($this->theme !== null) {
             $out['theme'] = $this->theme->toArray();
