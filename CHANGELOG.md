@@ -5,7 +5,7 @@
 
 ### Features
 
-* **api:** update dependency fclairamb/solidping to v0.65.0 ([#21](https://github.com/fclairamb/solidping-php/issues/21)) ([a6c763b](https://github.com/fclairamb/solidping-php/commit/a6c763bf3da1f716c34a8289ea2137f1ba06c515))
+* **api:** SDK regenerated from SolidPing v0.65.0's API: status page settings gain `subscriptions` (`SubscriptionsSettings`), the visitor subscription widget (email double opt-in and RSS/Atom link), with `hidden` to hide it on the public page while the subscribe endpoints and feeds keep answering ([#21](https://github.com/fclairamb/solidping-php/issues/21)) ([a6c763b](https://github.com/fclairamb/solidping-php/commit/a6c763bf3da1f716c34a8289ea2137f1ba06c515))
 
 ## [0.4.0](https://github.com/fclairamb/solidping-php/compare/v0.3.1...v0.4.0) (2026-12-04)
 
