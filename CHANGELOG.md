@@ -5,7 +5,7 @@
 
 ### Features
 
-* **api:** update dependency fclairamb/solidping to v0.66.0 ([#23](https://github.com/fclairamb/solidping-php/issues/23)) ([52b773a](https://github.com/fclairamb/solidping-php/commit/52b773a5a0ade42ed7c13d8e8c1007d8f0754e11))
+* **api:** SDK regenerated from SolidPing v0.66.0's API: status page components can be aggregates of checks picked by labels or by hand (`selector`, `ResourceSelector`, with `memberCount`, `selectorMatchTotal` and the deleted hand-picked checks); declared incidents list the checks and check groups they cover (`IncidentDetail::$targets`, `IncidentTarget`); checks report whether the caller may edit them (`canEdit`); HTTP checks can reuse their connection between probes (`reuseConnections`, with `connection_reused` in the results) and SSL checks can require a post-quantum key exchange or certificate (`requirePostQuantum`, `requirePostQuantumCertificate`) ([#23](https://github.com/fclairamb/solidping-php/issues/23)) ([52b773a](https://github.com/fclairamb/solidping-php/commit/52b773a5a0ade42ed7c13d8e8c1007d8f0754e11))
 
 ## [0.5.0](https://github.com/fclairamb/solidping-php/compare/v0.4.0...v0.5.0) (2026-12-06)
 
