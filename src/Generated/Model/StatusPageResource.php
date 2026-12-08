@@ -9,10 +9,12 @@ namespace SolidPing\Generated\Model;
 use SolidPing\Model;
 
 /**
- * A component displayed on a status page section. It targets either a single check (checkUid) or a
- * whole check group (checkGroupUid) — exactly one is set. A group resource renders as ONE
- * aggregated component: rolled up status, weighted-average availability across its members, and
- * maintenance from a group- or member-targeted window. Its members are never listed publicly.
+ * A component displayed on a status page section. It targets a single check (checkUid), a whole
+ * check group (checkGroupUid), or an aggregate of checks picked by labels or by hand (selector)
+ * — exactly one is set on the authenticated payload. A group or an aggregate renders as ONE
+ * component: rolled up status, weighted-average availability across its members, and maintenance
+ * from a window on the group or on any member. Its members are never listed publicly. On the
+ * public payload an aggregate carries none of checkUid, checkGroupUid or selector.
  */
 final class StatusPageResource extends Model
 {
@@ -71,14 +73,52 @@ final class StatusPageResource extends Model
     public ?bool $managedBySelector = null;
 
     /**
+     * Aggregate only, AUTHENTICATED responses only: how many checks the aggregate currently rolls up.
+     *
+     * @var int|null
+     */
+    public ?int $memberCount = null;
+
+    /**
      * @var int|null
      */
     public ?int $position = null;
 
     /**
+     * Display name. Required for an aggregate, which has no check or group name to fall back on.
+     *
      * @var string|null
      */
     public ?string $publicName = null;
+
+    /**
+     * @var ResourceSelector|null
+     */
+    public ?ResourceSelector $selector = null;
+
+    /**
+     * Aggregate only, AUTHENTICATED responses only: how many checks match the selector before the
+     * 200-member cap.
+     *
+     * @var int|null
+     */
+    public ?int $selectorMatchTotal = null;
+
+    /**
+     * Aggregate only, AUTHENTICATED responses only: hand-picked checks that no longer exist (deleted).
+     * They stay in the stored list and are not members.
+     *
+     * @var list<string>|null
+     */
+    public ?array $selectorMissingCheckUids = null;
+
+    /**
+     * Aggregate only, AUTHENTICATED responses only: true when more than 200 checks match, and only the
+     * first 200 by name are members.
+     *
+     * @var bool|null
+     */
+    public ?bool $selectorTruncated = null;
 
     /**
      * @var string|null
@@ -132,6 +172,12 @@ final class StatusPageResource extends Model
             unset($extra['managedBySelector']);
         }
 
+        $v = $data['memberCount'] ?? null;
+        if (\is_int($v)) {
+            $m->memberCount = $v;
+            unset($extra['memberCount']);
+        }
+
         $v = $data['position'] ?? null;
         if (\is_int($v)) {
             $m->position = $v;
@@ -142,6 +188,31 @@ final class StatusPageResource extends Model
         if (\is_string($v)) {
             $m->publicName = $v;
             unset($extra['publicName']);
+        }
+
+        $v = $data['selector'] ?? null;
+        if (\is_array($v)) {
+            $m->selector = ResourceSelector::fromArray($v);
+            unset($extra['selector']);
+        }
+
+        $v = $data['selectorMatchTotal'] ?? null;
+        if (\is_int($v)) {
+            $m->selectorMatchTotal = $v;
+            unset($extra['selectorMatchTotal']);
+        }
+
+        $v = $data['selectorMissingCheckUids'] ?? null;
+        if (self::isListOf($v, 'is_string')) {
+            /** @var list<string> $v */
+            $m->selectorMissingCheckUids = $v;
+            unset($extra['selectorMissingCheckUids']);
+        }
+
+        $v = $data['selectorTruncated'] ?? null;
+        if (\is_bool($v)) {
+            $m->selectorTruncated = $v;
+            unset($extra['selectorTruncated']);
         }
 
         $v = $data['uid'] ?? null;
@@ -180,11 +251,26 @@ final class StatusPageResource extends Model
         if ($this->managedBySelector !== null) {
             $out['managedBySelector'] = $this->managedBySelector;
         }
+        if ($this->memberCount !== null) {
+            $out['memberCount'] = $this->memberCount;
+        }
         if ($this->position !== null) {
             $out['position'] = $this->position;
         }
         if ($this->publicName !== null) {
             $out['publicName'] = $this->publicName;
+        }
+        if ($this->selector !== null) {
+            $out['selector'] = $this->selector->toArray();
+        }
+        if ($this->selectorMatchTotal !== null) {
+            $out['selectorMatchTotal'] = $this->selectorMatchTotal;
+        }
+        if ($this->selectorMissingCheckUids !== null) {
+            $out['selectorMissingCheckUids'] = $this->selectorMissingCheckUids;
+        }
+        if ($this->selectorTruncated !== null) {
+            $out['selectorTruncated'] = $this->selectorTruncated;
         }
         if ($this->uid !== null) {
             $out['uid'] = $this->uid;

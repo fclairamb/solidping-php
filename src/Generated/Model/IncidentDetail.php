@@ -194,6 +194,14 @@ final class IncidentDetail extends Model
     public ?string $state = null;
 
     /**
+     * The checks and check groups a declared incident covers. Present on every declared incident,
+     * absent on the others.
+     *
+     * @var list<IncidentTarget>|null
+     */
+    public ?array $targets = null;
+
+    /**
      * @var string|null
      */
     public ?string $title = null;
@@ -352,6 +360,13 @@ final class IncidentDetail extends Model
             unset($extra['state']);
         }
 
+        $v = $data['targets'] ?? null;
+        if (self::isListOf($v, 'is_array')) {
+            /** @var list<array<mixed>> $v */
+            $m->targets = array_map(static fn(array $x): IncidentTarget => IncidentTarget::fromArray($x), $v);
+            unset($extra['targets']);
+        }
+
         $v = $data['title'] ?? null;
         if (\is_string($v)) {
             $m->title = $v;
@@ -447,6 +462,9 @@ final class IncidentDetail extends Model
         }
         if ($this->state !== null) {
             $out['state'] = $this->state;
+        }
+        if ($this->targets !== null) {
+            $out['targets'] = array_map(static fn(IncidentTarget $x): array => $x->toArray(), $this->targets);
         }
         if ($this->title !== null) {
             $out['title'] = $this->title;

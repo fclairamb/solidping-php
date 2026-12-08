@@ -79,6 +79,15 @@ final class CheckListItem extends Model
     public const string TYPE_WEBSOCKET = 'websocket';
 
     /**
+     * Whether the caller may edit the check: true for the user role and above, and for a viewer whose
+     * team has the edit right on the check's group or one of its parents. Absent where the answer does
+     * not depend on the caller (bulk and import responses).
+     *
+     * @var bool|null
+     */
+    public ?bool $canEdit = null;
+
+    /**
      * Group this check belongs to, or null.
      *
      * @var string|null
@@ -105,8 +114,16 @@ final class CheckListItem extends Model
      * `capture_failure_response` (boolean, default false — when true a FAILING execution keeps what
      * the probe received: status line, redacted response headers and a 16 KiB-capped body, stored on
      * the incident it opens as `details.failureResponse`. Opt-in because a response body can contain
-     * PII; never exposed on a status page). See wiki/conventions/checker-config.md for the full
-     * per-type field reference.
+     * PII; never exposed on a status page) and `reuseConnections` (boolean, default false — when
+     * true the probe keeps its connection open between executions instead of opening a fresh one,
+     * after re-resolving the host; the connection is replaced at least every 10 minutes and after any
+     * failed probe. Only for GET and HEAD, not with `unix_socket` or an SSH tunnel, and only with a
+     * period of at most 90s). SSL checks accept `requirePostQuantum` (boolean, default false — when
+     * true the result is `warning` instead of `up` if the TLS handshake does not negotiate a
+     * post-quantum key exchange such as X25519MLKEM768; the output always reports `keyExchange` and
+     * `postQuantum`) and `requirePostQuantumCertificate` (boolean, default false — same, when a
+     * presented certificate is not signed with ML-DSA; no public CA issues such certificates yet). See
+     * wiki/conventions/checker-config.md for the full per-type field reference.
      *
      * @var array<mixed>|null
      */
@@ -464,6 +481,12 @@ final class CheckListItem extends Model
         $m = new self();
         $extra = $data;
 
+        $v = $data['canEdit'] ?? null;
+        if (\is_bool($v)) {
+            $m->canEdit = $v;
+            unset($extra['canEdit']);
+        }
+
         $v = $data['checkGroupUid'] ?? null;
         if (\is_string($v)) {
             $m->checkGroupUid = $v;
@@ -749,6 +772,9 @@ final class CheckListItem extends Model
     {
         $out = [];
 
+        if ($this->canEdit !== null) {
+            $out['canEdit'] = $this->canEdit;
+        }
         if ($this->checkGroupUid !== null) {
             $out['checkGroupUid'] = $this->checkGroupUid;
         }

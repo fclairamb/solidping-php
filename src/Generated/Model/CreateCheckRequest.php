@@ -78,8 +78,8 @@ final class CreateCheckRequest extends Model
     /**
      * Check-specific configuration (e.g., url, port, timeout). HTTP checks additionally accept
      * `verifySsl` and `followRedirects` (both booleans, default true), `httpVersion` ("1.1", "2" or
-     * "3") and `capture_failure_response` (boolean, default false) — see the Check schema above for
-     * details.
+     * "3"), `capture_failure_response` and `reuseConnections` (booleans, default false) — see the
+     * Check schema above for details.
      *
      * @var array<mixed>|null
      */
