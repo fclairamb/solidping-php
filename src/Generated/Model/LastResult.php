@@ -38,7 +38,9 @@ final class LastResult extends Model
      * Performance metrics. HTTP checks record the phase timings in milliseconds, each present only
      * when that phase ran: dns_time_ms, connect_time_ms, tls_time_ms, ttfb_time_ms, download_time_ms
      * (only when the body was read) and redirect_time_ms (only after a redirect). Phases describe the
-     * final hop of a redirect chain.
+     * final hop of a redirect chain. Checks with `reuseConnections` also record connection_reused (1
+     * when the probe rode a connection an earlier probe opened, so connect_time_ms and tls_time_ms are
+     * absent, 0 otherwise).
      *
      * @var array<mixed>|null
      */
