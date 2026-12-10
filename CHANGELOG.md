@@ -5,7 +5,7 @@
 
 ### Features
 
-* **api:** update dependency fclairamb/solidping to v0.67.1 ([#27](https://github.com/fclairamb/solidping-php/issues/27)) ([18cc9b5](https://github.com/fclairamb/solidping-php/commit/18cc9b50e4415e060b67bd81b98bd9b2f1da38f7))
+* **api:** SDK regenerated from SolidPing v0.67.1's API (no change to the API surface since v0.67.0) ([#27](https://github.com/fclairamb/solidping-php/issues/27)) ([18cc9b5](https://github.com/fclairamb/solidping-php/commit/18cc9b50e4415e060b67bd81b98bd9b2f1da38f7))
 
 ## [0.7.0](https://github.com/fclairamb/solidping-php/compare/v0.6.0...v0.7.0) (2026-12-10)
 
