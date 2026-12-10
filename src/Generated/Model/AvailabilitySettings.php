@@ -15,6 +15,15 @@ use SolidPing\Model;
 final class AvailabilitySettings extends Model
 {
     /**
+     * Leave the probes recorded during an active maintenance window out of the page's availability
+     * bars and percentages. A bar that failed only during maintenance, or was measured only during it,
+     * renders "maintenance". Default true.
+     *
+     * @var bool|null
+     */
+    public ?bool $excludeMaintenance = null;
+
+    /**
      * Amber floor — pct >= this (and < thresholdUp) renders "degraded"; below it renders "down",
      * subject to the small-bucket calibration guard (a single failed sample never renders down).
      * Default 99.0.
@@ -34,6 +43,12 @@ final class AvailabilitySettings extends Model
     {
         $m = new self();
         $extra = $data;
+
+        $v = $data['excludeMaintenance'] ?? null;
+        if (\is_bool($v)) {
+            $m->excludeMaintenance = $v;
+            unset($extra['excludeMaintenance']);
+        }
 
         $v = $data['thresholdDegraded'] ?? null;
         if (\is_int($v) || \is_float($v)) {
@@ -56,6 +71,9 @@ final class AvailabilitySettings extends Model
     {
         $out = [];
 
+        if ($this->excludeMaintenance !== null) {
+            $out['excludeMaintenance'] = $this->excludeMaintenance;
+        }
         if ($this->thresholdDegraded !== null) {
             $out['thresholdDegraded'] = $this->thresholdDegraded;
         }
