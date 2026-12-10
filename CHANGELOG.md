@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/fclairamb/solidping-php/compare/v0.6.0...v0.7.0) (2026-12-10)
+
+
+### Features
+
+* **api:** update dependency fclairamb/solidping to v0.67.0 ([#25](https://github.com/fclairamb/solidping-php/issues/25)) ([b46e6c5](https://github.com/fclairamb/solidping-php/commit/b46e6c5e9e0d4f3daa1500074e5de65027b7c2fe))
+
 ## [0.6.0](https://github.com/fclairamb/solidping-php/compare/v0.5.0...v0.6.0) (2026-12-08)
 
 

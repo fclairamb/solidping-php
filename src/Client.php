@@ -37,7 +37,7 @@ use SolidPing\Resource\StatusPages;
  */
 final class Client
 {
-    public const string VERSION = '0.6.0'; // x-release-please-version
+    public const string VERSION = '0.7.0'; // x-release-please-version
 
     private const string DEFAULT_URL = 'https://solidping.io';
     private const float BACKOFF_BASE = 0.5;
