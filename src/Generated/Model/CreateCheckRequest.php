@@ -42,6 +42,7 @@ final class CreateCheckRequest extends Model
     public const string TYPE_MINECRAFT = 'minecraft';
     public const string TYPE_MONGODB = 'mongodb';
     public const string TYPE_MQTT = 'mqtt';
+    public const string TYPE_MQTT_LISTEN = 'mqtt-listen';
     public const string TYPE_MSSQL = 'mssql';
     public const string TYPE_MYSQL = 'mysql';
     public const string TYPE_NTP = 'ntp';
@@ -284,9 +285,9 @@ final class CreateCheckRequest extends Model
      * and on the organization's agents, so a client must accept an unlisted `x-` value. Known values:
      * http, tcp, icmp, dns, heartbeat, email, domain, ssl, smtp, udp, ssh, pop3, imap, websocket,
      * postgresql, ftp, sftp, js, mysql, redis, mongodb, mssql, oracle, clickhouse, grpc, kafka, mqtt,
-     * a2s, minecraft, rabbitmq, snmp, docker, systemd, host, browser, freebox_line, dnsbl, sip,
-     * kubernetes, ntp, rdp, vnc, socks5, prometheus, private-location, crawl, health, vendor-status,
-     * sleep.
+     * mqtt-listen, a2s, minecraft, rabbitmq, snmp, docker, systemd, host, browser, freebox_line,
+     * dnsbl, sip, kubernetes, ntp, rdp, vnc, socks5, prometheus, private-location, crawl, health,
+     * vendor-status, sleep.
      *
      * @var string|null
      */
