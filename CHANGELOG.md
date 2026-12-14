@@ -5,7 +5,7 @@
 
 ### Features
 
-* **api:** update dependency fclairamb/solidping to v0.69.0 ([#31](https://github.com/fclairamb/solidping-php/issues/31)) ([b7d5437](https://github.com/fclairamb/solidping-php/commit/b7d5437d8f80793bc40db124074930aadaef0b4a))
+* **api:** SDK regenerated from SolidPing v0.69.0's API: status pages can set how often their public page refreshes itself (`refreshIntervalSeconds`, default 30 s, one of 0, 15, 30, 60 or 300, 0 turning the automatic refresh off) on `StatusPage`, `CreateStatusPageRequest` and `UpdateStatusPageRequest`; checks gain the `mqtt-listen` type (`Check::TYPE_MQTT_LISTEN`) ([#31](https://github.com/fclairamb/solidping-php/issues/31)) ([b7d5437](https://github.com/fclairamb/solidping-php/commit/b7d5437d8f80793bc40db124074930aadaef0b4a))
 
 ## [0.9.0](https://github.com/fclairamb/solidping-php/compare/v0.8.0...v0.9.0) (2026-12-12)
 
