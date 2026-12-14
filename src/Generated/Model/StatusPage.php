@@ -315,6 +315,16 @@ final class StatusPage extends Model
     public ?array $recentUpdates = null;
 
     /**
+     * How often the public page refreshes itself, in seconds (default 30). 0 turns the automatic
+     * refresh off (TV mode keeps polling). Any other value than 0, 15, 30, 60 or 300 is a
+     * VALIDATION_ERROR. The page, summary and publications reads send a Cache-Control max-age of the
+     * interval, clamped to 15-60 s.
+     *
+     * @var int|null
+     */
+    public ?int $refreshIntervalSeconds = null;
+
+    /**
      * @var list<StatusPageSection>|null
      */
     public ?array $sections = null;
@@ -598,6 +608,12 @@ final class StatusPage extends Model
             unset($extra['recentUpdates']);
         }
 
+        $v = $data['refreshIntervalSeconds'] ?? null;
+        if (\is_int($v)) {
+            $m->refreshIntervalSeconds = $v;
+            unset($extra['refreshIntervalSeconds']);
+        }
+
         $v = $data['sections'] ?? null;
         if (self::isListOf($v, 'is_array')) {
             /** @var list<array<mixed>> $v */
@@ -773,6 +789,9 @@ final class StatusPage extends Model
         }
         if ($this->recentUpdates !== null) {
             $out['recentUpdates'] = array_map(static fn(StatusUpdatePublic $x): array => $x->toArray(), $this->recentUpdates);
+        }
+        if ($this->refreshIntervalSeconds !== null) {
+            $out['refreshIntervalSeconds'] = $this->refreshIntervalSeconds;
         }
         if ($this->sections !== null) {
             $out['sections'] = array_map(static fn(StatusPageSection $x): array => $x->toArray(), $this->sections);

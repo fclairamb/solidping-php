@@ -139,6 +139,16 @@ final class UpdateStatusPageRequest extends Model
     public ?bool $publishDegraded = null;
 
     /**
+     * How often the public page refreshes itself, in seconds (default 30). 0 turns the automatic
+     * refresh off (TV mode keeps polling). Any other value than 0, 15, 30, 60 or 300 is a
+     * VALIDATION_ERROR. The page, summary and publications reads send a Cache-Control max-age of the
+     * interval, clamped to 15-60 s.
+     *
+     * @var int|null
+     */
+    public ?int $refreshIntervalSeconds = null;
+
+    /**
      * No deep merge. Omit the field to leave settings untouched entirely. When present, each top-level
      * section provided (e.g. availability) replaces that section wholly (not a field-by-field merge);
      * an explicit `null` section resets it to defaults; a section not mentioned is left untouched.
@@ -278,6 +288,12 @@ final class UpdateStatusPageRequest extends Model
             unset($extra['publishDegraded']);
         }
 
+        $v = $data['refreshIntervalSeconds'] ?? null;
+        if (\is_int($v)) {
+            $m->refreshIntervalSeconds = $v;
+            unset($extra['refreshIntervalSeconds']);
+        }
+
         $v = $data['settings'] ?? null;
         if (\is_array($v)) {
             $m->settings = StatusPageSettings::fromArray($v);
@@ -367,6 +383,9 @@ final class UpdateStatusPageRequest extends Model
         }
         if ($this->publishDegraded !== null) {
             $out['publishDegraded'] = $this->publishDegraded;
+        }
+        if ($this->refreshIntervalSeconds !== null) {
+            $out['refreshIntervalSeconds'] = $this->refreshIntervalSeconds;
         }
         if ($this->settings !== null) {
             $out['settings'] = $this->settings->toArray();
