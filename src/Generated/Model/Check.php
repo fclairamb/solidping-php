@@ -15,6 +15,9 @@ final class Check extends Model
 {
     public const string PLACEMENT_AUTO = 'auto';
     public const string PLACEMENT_PINNED = 'pinned';
+    public const string SAMPLE_STATE_OK = 'ok';
+    public const string SAMPLE_STATE_PENDING = 'pending';
+    public const string SAMPLE_STATE_UNAVAILABLE = 'unavailable';
     public const string STATUS_CREATED = 'created';
     public const string STATUS_DEGRADED = 'degraded';
     public const string STATUS_DOWN = 'down';
@@ -376,6 +379,24 @@ final class Check extends Model
     public ?int $reminderIntervalSeconds = null;
 
     /**
+     * True for a check the server seeded as a sample at first boot; omitted for an ordinary check.
+     *
+     * @var bool|null
+     */
+    public ?bool $sample = null;
+
+    /**
+     * Omitted for an ordinary check. `pending`: seeded, has not had a successful run on this server
+     * yet; its failures open no incident and do not count in the organization's availability. `ok`:
+     * has worked at least once, an ordinary check from then on. `unavailable`: never worked within 10
+     * minutes of its first failure, so the server paused it (`enabled: false`) and recorded a
+     * `check.sample_unavailable` event with the error. Known values: pending, ok, unavailable.
+     *
+     * @var string|null
+     */
+    public ?string $sampleState = null;
+
+    /**
      * @var CheckScheduling|null
      */
     public ?CheckScheduling $scheduling = null;
@@ -689,6 +710,18 @@ final class Check extends Model
             unset($extra['reminderIntervalSeconds']);
         }
 
+        $v = $data['sample'] ?? null;
+        if (\is_bool($v)) {
+            $m->sample = $v;
+            unset($extra['sample']);
+        }
+
+        $v = $data['sampleState'] ?? null;
+        if (\is_string($v)) {
+            $m->sampleState = $v;
+            unset($extra['sampleState']);
+        }
+
         $v = $data['scheduling'] ?? null;
         if (\is_array($v)) {
             $m->scheduling = CheckScheduling::fromArray($v);
@@ -872,6 +905,12 @@ final class Check extends Model
         }
         if ($this->reminderIntervalSeconds !== null) {
             $out['reminderIntervalSeconds'] = $this->reminderIntervalSeconds;
+        }
+        if ($this->sample !== null) {
+            $out['sample'] = $this->sample;
+        }
+        if ($this->sampleState !== null) {
+            $out['sampleState'] = $this->sampleState;
         }
         if ($this->scheduling !== null) {
             $out['scheduling'] = $this->scheduling->toArray();

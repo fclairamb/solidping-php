@@ -14,6 +14,11 @@ use SolidPing\Model;
 final class CreateChannelRequest extends Model
 {
     /**
+     * @var AuditStreamRequest|null
+     */
+    public ?AuditStreamRequest $auditStream = null;
+
+    /**
      * @var bool|null
      */
     public ?bool $enabled = null;
@@ -34,7 +39,7 @@ final class CreateChannelRequest extends Model
     public ?array $settings = null;
 
     /**
-     * Channel type (slack, discord, webhook, email, ...)
+     * Integration type (slack, discord, webhook, email, otlp-logs, syslog, ...)
      *
      * @var string|null
      */
@@ -44,6 +49,12 @@ final class CreateChannelRequest extends Model
     {
         $m = new self();
         $extra = $data;
+
+        $v = $data['auditStream'] ?? null;
+        if (\is_array($v)) {
+            $m->auditStream = AuditStreamRequest::fromArray($v);
+            unset($extra['auditStream']);
+        }
 
         $v = $data['enabled'] ?? null;
         if (\is_bool($v)) {
@@ -84,6 +95,9 @@ final class CreateChannelRequest extends Model
     {
         $out = [];
 
+        if ($this->auditStream !== null) {
+            $out['auditStream'] = $this->auditStream->toArray();
+        }
         if ($this->enabled !== null) {
             $out['enabled'] = $this->enabled;
         }

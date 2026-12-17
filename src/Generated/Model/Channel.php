@@ -14,6 +14,11 @@ use SolidPing\Model;
 final class Channel extends Model
 {
     /**
+     * @var AuditStream|null
+     */
+    public ?AuditStream $auditStream = null;
+
+    /**
      * @var string|null
      */
     public ?string $createdAt = null;
@@ -49,6 +54,14 @@ final class Channel extends Model
     public ?string $name = null;
 
     /**
+     * Names of the webhook or otlp-logs headers sealed at rest (`settings.secretHeaders`), sorted.
+     * Their values are never returned.
+     *
+     * @var list<string>|null
+     */
+    public ?array $secretHeaderNames = null;
+
+    /**
      * Public (non-secret) settings for the channel
      *
      * @var array<mixed>|null
@@ -70,7 +83,7 @@ final class Channel extends Model
     public ?string $slug = null;
 
     /**
-     * Channel type (slack, discord, webhook, email, ...)
+     * Integration type (slack, discord, webhook, email, otlp-logs, syslog, ...)
      *
      * @var string|null
      */
@@ -90,6 +103,12 @@ final class Channel extends Model
     {
         $m = new self();
         $extra = $data;
+
+        $v = $data['auditStream'] ?? null;
+        if (\is_array($v)) {
+            $m->auditStream = AuditStream::fromArray($v);
+            unset($extra['auditStream']);
+        }
 
         $v = $data['createdAt'] ?? null;
         if (\is_string($v)) {
@@ -125,6 +144,13 @@ final class Channel extends Model
         if (\is_string($v)) {
             $m->name = $v;
             unset($extra['name']);
+        }
+
+        $v = $data['secretHeaderNames'] ?? null;
+        if (self::isListOf($v, 'is_string')) {
+            /** @var list<string> $v */
+            $m->secretHeaderNames = $v;
+            unset($extra['secretHeaderNames']);
         }
 
         $v = $data['settings'] ?? null;
@@ -173,6 +199,9 @@ final class Channel extends Model
     {
         $out = [];
 
+        if ($this->auditStream !== null) {
+            $out['auditStream'] = $this->auditStream->toArray();
+        }
         if ($this->createdAt !== null) {
             $out['createdAt'] = $this->createdAt;
         }
@@ -190,6 +219,9 @@ final class Channel extends Model
         }
         if ($this->name !== null) {
             $out['name'] = $this->name;
+        }
+        if ($this->secretHeaderNames !== null) {
+            $out['secretHeaderNames'] = $this->secretHeaderNames;
         }
         if ($this->settings !== null) {
             $out['settings'] = $this->settings;
