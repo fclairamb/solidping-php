@@ -5,7 +5,10 @@
 
 ### Features
 
-* **api:** update dependency fclairamb/solidping to v0.70.0 ([#37](https://github.com/fclairamb/solidping-php/issues/37)) ([68fcf5d](https://github.com/fclairamb/solidping-php/commit/68fcf5d32f096fd9739a87ed3e991ea76478925d))
+* **api:** SDK now tracks SolidPing v0.70.0 ([#37](https://github.com/fclairamb/solidping-php/issues/37)) ([68fcf5d](https://github.com/fclairamb/solidping-php/commit/68fcf5d32f096fd9739a87ed3e991ea76478925d))
+  * **Audit streams:** channels can stream the organization's audit log: `auditStream` on create/update channel requests (`AuditStreamRequest`), and `Channel` exposes it with its delivery status (`AuditStreamStatus`: state, pending count, last error, pause/stop reason)
+  * **Sample checks:** `sample` flag on checks (`Check`, `CheckListItem`, `UpdateCheckRequest`, with `sampleState`) and a `sample` filter on `listChecks`
+  * `Channel` lists the names of its secret headers (`secretHeaderNames`)
 
 ## [0.12.0](https://github.com/fclairamb/solidping-php/compare/v0.11.0...v0.12.0) (2026-12-15)
 
