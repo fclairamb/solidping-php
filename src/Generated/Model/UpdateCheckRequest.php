@@ -89,6 +89,9 @@ final class UpdateCheckRequest extends Model
     public ?string $description = null;
 
     /**
+     * Enabling a sample the server paused (`sampleState: unavailable`) sets it back to `pending` for a
+     * new 10-minute grace period.
+     *
      * @var bool|null
      */
     public ?bool $enabled = null;
@@ -206,6 +209,16 @@ final class UpdateCheckRequest extends Model
      * @var bool|null
      */
     public ?bool $resolveOpenIncidents = null;
+
+    /**
+     * `false` keeps a first-boot sample: it becomes an ordinary check (no-op on a check that is not a
+     * sample). `true` is a `VALIDATION_ERROR` on field `sample`: a check cannot be turned into a
+     * sample. Changing the stored config of a sample has the same effect as `false`; a rename does
+     * not.
+     *
+     * @var bool|null
+     */
+    public ?bool $sample = null;
 
     /**
      * Response time above which a successful probe counts as slow, in milliseconds. 0 = the slow rule
@@ -381,6 +394,12 @@ final class UpdateCheckRequest extends Model
             unset($extra['resolveOpenIncidents']);
         }
 
+        $v = $data['sample'] ?? null;
+        if (\is_bool($v)) {
+            $m->sample = $v;
+            unset($extra['sample']);
+        }
+
         $v = $data['slowThresholdMs'] ?? null;
         if (\is_int($v)) {
             $m->slowThresholdMs = $v;
@@ -479,6 +498,9 @@ final class UpdateCheckRequest extends Model
         }
         if ($this->resolveOpenIncidents !== null) {
             $out['resolveOpenIncidents'] = $this->resolveOpenIncidents;
+        }
+        if ($this->sample !== null) {
+            $out['sample'] = $this->sample;
         }
         if ($this->slowThresholdMs !== null) {
             $out['slowThresholdMs'] = $this->slowThresholdMs;
