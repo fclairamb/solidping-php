@@ -18,7 +18,7 @@ namespace SolidPing\Generated;
  * @phpstan-type GetIncidentParams array{with?: string}
  * @phpstan-type GetStatusPageParams array{with?: string}
  * @phpstan-type ListChannelsParams array{type?: string}
- * @phpstan-type ListChecksParams array{internal?: string, labels?: string, sample?: string, sort?: string, status?: string, type?: string, with?: string}
+ * @phpstan-type ListChecksParams array{internal?: string, labels?: string, sample?: string, sort?: string, status?: string, template?: string, type?: string, with?: string}
  * @phpstan-type ListIncidentsParams array{checkUid?: string, cursor?: string, kind?: string, order?: string, size?: int, state?: string, with?: string}
  * @phpstan-type ListMaintenanceWindowsParams array{limit?: int, status?: string}
  * @phpstan-type ListStatusPagesParams array<string, mixed>
