@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.14.0](https://github.com/fclairamb/solidping-php/compare/v0.13.0...v0.14.0) (2026-12-18)
+
+
+### Features
+
+* **api:** SDK now tracks SolidPing v0.71.0 ([#39](https://github.com/fclairamb/solidping-php/issues/39)) ([8ad3a5b](https://github.com/fclairamb/solidping-php/commit/8ad3a5ba2b652210da435148e5271c6d6c96de01))
+  * **Check templates:** `Check` and `CheckListItem` expose the template a check is shared as (`template`: `TemplateInfo`, with its visibility and expected secrets) and the template it was created from (`templateSource`: `TemplateSourceInfo`, with its kind, ref, hash and state)
+  * **Status pages:** `StatusPageSettings` can hide the past incidents and recent updates sections (`pastIncidents` / `recentUpdates`, each with a `hidden` flag)
+  * `Channel` says when its credential settings were masked for a caller who is not an org admin (`masked`)
+
 ## [0.13.0](https://github.com/fclairamb/solidping-php/compare/v0.12.0...v0.13.0) (2026-12-17)
 
 
