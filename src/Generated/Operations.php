@@ -175,7 +175,7 @@ final class Operations
             'method' => 'GET',
             'path' => '/api/v1/orgs/{org}/checks',
             'pathParams' => [],
-            'queryParams' => ['internal', 'labels', 'sample', 'sort', 'status', 'type', 'with'],
+            'queryParams' => ['internal', 'labels', 'sample', 'sort', 'status', 'template', 'type', 'with'],
             'request' => null,
             'response' => Model\CheckListResponse::class,
             'item' => Model\CheckListItem::class,

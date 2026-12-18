@@ -454,6 +454,16 @@ final class CheckListItem extends Model
     public ?string $targetHost = null;
 
     /**
+     * @var TemplateInfo|null
+     */
+    public ?TemplateInfo $template = null;
+
+    /**
+     * @var TemplateSourceInfo|null
+     */
+    public ?TemplateSourceInfo $templateSource = null;
+
+    /**
      * Per-check path-trace policy. When a network-reachability failure (connect timeout, refusal, ICMP
      * loss, TLS handshake stall) opens or reopens an incident for this check, an MTR-style traceroute
      * is captured and attached. `inherit` defers to the organization default (itself on unless an
@@ -766,6 +776,18 @@ final class CheckListItem extends Model
             unset($extra['targetHost']);
         }
 
+        $v = $data['template'] ?? null;
+        if (\is_array($v)) {
+            $m->template = TemplateInfo::fromArray($v);
+            unset($extra['template']);
+        }
+
+        $v = $data['templateSource'] ?? null;
+        if (\is_array($v)) {
+            $m->templateSource = TemplateSourceInfo::fromArray($v);
+            unset($extra['templateSource']);
+        }
+
         $v = $data['tracerouteOnFailure'] ?? null;
         if (\is_string($v)) {
             $m->tracerouteOnFailure = $v;
@@ -934,6 +956,12 @@ final class CheckListItem extends Model
         }
         if ($this->targetHost !== null) {
             $out['targetHost'] = $this->targetHost;
+        }
+        if ($this->template !== null) {
+            $out['template'] = $this->template->toArray();
+        }
+        if ($this->templateSource !== null) {
+            $out['templateSource'] = $this->templateSource->toArray();
         }
         if ($this->tracerouteOnFailure !== null) {
             $out['tracerouteOnFailure'] = $this->tracerouteOnFailure;

@@ -49,6 +49,17 @@ final class Channel extends Model
     public ?string $managedBy = null;
 
     /**
+     * True when credential settings were masked because the caller is not an org admin: webhook URLs
+     * (`settings.webhook_url` of discord, googlechat, mattermost, msteams and slack-webhook,
+     * `settings.url` of webhook) keep only their scheme and host (`https://hooks.slack.com/…`), and
+     * webhook header values and signing secrets become `…`. Absent for admins, owners and super
+     * admins, who get the stored values.
+     *
+     * @var bool|null
+     */
+    public ?bool $masked = null;
+
+    /**
      * @var string|null
      */
     public ?string $name = null;
@@ -140,6 +151,12 @@ final class Channel extends Model
             unset($extra['managedBy']);
         }
 
+        $v = $data['masked'] ?? null;
+        if (\is_bool($v)) {
+            $m->masked = $v;
+            unset($extra['masked']);
+        }
+
         $v = $data['name'] ?? null;
         if (\is_string($v)) {
             $m->name = $v;
@@ -216,6 +233,9 @@ final class Channel extends Model
         }
         if ($this->managedBy !== null) {
             $out['managedBy'] = $this->managedBy;
+        }
+        if ($this->masked !== null) {
+            $out['masked'] = $this->masked;
         }
         if ($this->name !== null) {
             $out['name'] = $this->name;

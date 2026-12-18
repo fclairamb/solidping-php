@@ -20,6 +20,16 @@ final class StatusPageSettings extends Model
     public ?AvailabilitySettings $availability = null;
 
     /**
+     * @var PastIncidentsSettings|null
+     */
+    public ?PastIncidentsSettings $pastIncidents = null;
+
+    /**
+     * @var RecentUpdatesSettings|null
+     */
+    public ?RecentUpdatesSettings $recentUpdates = null;
+
+    /**
      * @var SubscriptionsSettings|null
      */
     public ?SubscriptionsSettings $subscriptions = null;
@@ -38,6 +48,18 @@ final class StatusPageSettings extends Model
         if (\is_array($v)) {
             $m->availability = AvailabilitySettings::fromArray($v);
             unset($extra['availability']);
+        }
+
+        $v = $data['pastIncidents'] ?? null;
+        if (\is_array($v)) {
+            $m->pastIncidents = PastIncidentsSettings::fromArray($v);
+            unset($extra['pastIncidents']);
+        }
+
+        $v = $data['recentUpdates'] ?? null;
+        if (\is_array($v)) {
+            $m->recentUpdates = RecentUpdatesSettings::fromArray($v);
+            unset($extra['recentUpdates']);
         }
 
         $v = $data['subscriptions'] ?? null;
@@ -63,6 +85,12 @@ final class StatusPageSettings extends Model
 
         if ($this->availability !== null) {
             $out['availability'] = $this->availability->toArray();
+        }
+        if ($this->pastIncidents !== null) {
+            $out['pastIncidents'] = $this->pastIncidents->toArray();
+        }
+        if ($this->recentUpdates !== null) {
+            $out['recentUpdates'] = $this->recentUpdates->toArray();
         }
         if ($this->subscriptions !== null) {
             $out['subscriptions'] = $this->subscriptions->toArray();
