@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.15.0](https://github.com/fclairamb/solidping-php/compare/v0.14.0...v0.15.0) (2026-12-19)
+
+
+### Features
+
+* **api:** SDK now tracks SolidPing v0.72.0 ([#41](https://github.com/fclairamb/solidping-php/issues/41)) ([88d0793](https://github.com/fclairamb/solidping-php/commit/88d079353c52066485ec76c1f3361d68d17d7364))
+  * **Checks:** `Check` and `CheckListItem` say when a check was last disabled (`disabledAt`, omitted while it is enabled)
+
 ## [0.14.0](https://github.com/fclairamb/solidping-php/compare/v0.13.0...v0.14.0) (2026-12-18)
 
 
