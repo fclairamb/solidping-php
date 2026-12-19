@@ -186,6 +186,13 @@ final class Check extends Model
     public ?string $description = null;
 
     /**
+     * When the check was last disabled. Omitted while it is enabled.
+     *
+     * @var string|null
+     */
+    public ?string $disabledAt = null;
+
+    /**
      * What failQuorum resolves to for the check's current regions: how many of them must be failing,
      * for the confirmation period, before the check is down. Omitted for passive checks (no regions).
      *
@@ -571,6 +578,12 @@ final class Check extends Model
             unset($extra['description']);
         }
 
+        $v = $data['disabledAt'] ?? null;
+        if (\is_string($v)) {
+            $m->disabledAt = $v;
+            unset($extra['disabledAt']);
+        }
+
         $v = $data['effectiveFailQuorum'] ?? null;
         if (\is_int($v)) {
             $m->effectiveFailQuorum = $v;
@@ -855,6 +868,9 @@ final class Check extends Model
         }
         if ($this->description !== null) {
             $out['description'] = $this->description;
+        }
+        if ($this->disabledAt !== null) {
+            $out['disabledAt'] = $this->disabledAt;
         }
         if ($this->effectiveFailQuorum !== null) {
             $out['effectiveFailQuorum'] = $this->effectiveFailQuorum;
